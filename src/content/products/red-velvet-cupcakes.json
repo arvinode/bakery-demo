@@ -1,0 +1,28 @@
+{
+  "name": "Red Velvet Cupcakes",
+  "category": "Cupcakes",
+  "inStock": true,
+  "photos": [
+    "/uploads/red-velvet-cupcakes.jpg"
+  ],
+  "description": "Red velvet cupcakes with cream cheese frosting.",
+  "options": [
+    {
+      "label": "Box of 4",
+      "price": 320
+    },
+    {
+      "label": "Box of 6",
+      "price": 460
+    },
+    {
+      "label": "Box of 12",
+      "price": 880
+    }
+  ],
+  "flavours": [],
+  "egglessAvailable": true,
+  "cakeMessage": false,
+  "noticeDays": 1,
+  "order": 7
+}

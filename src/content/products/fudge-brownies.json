@@ -1,0 +1,24 @@
+{
+  "name": "Fudge Brownies",
+  "category": "Brownies and cookies",
+  "inStock": true,
+  "photos": [
+    "/uploads/fudge-brownies.jpg"
+  ],
+  "description": "Crackly on top and soft inside.",
+  "options": [
+    {
+      "label": "Box of 4",
+      "price": 280
+    },
+    {
+      "label": "Box of 9",
+      "price": 580
+    }
+  ],
+  "flavours": [],
+  "egglessAvailable": true,
+  "cakeMessage": false,
+  "noticeDays": 1,
+  "order": 9
+}

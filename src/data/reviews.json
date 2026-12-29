@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Customer name",
+    "rating": "5",
+    "text": "Sample review. A real customer’s words will go here.",
+    "product": "Chocolate Truffle Cake"
+  },
+  {
+    "name": "Customer name",
+    "rating": "5",
+    "text": "Sample review. The owner adds each one from the dashboard.",
+    "product": "Red Velvet Cupcakes"
+  },
+  {
+    "name": "Customer name",
+    "rating": "4",
+    "text": "Sample review. Name, stars and cake can all be changed.",
+    "product": "Fudge Brownies"
+  }
+]

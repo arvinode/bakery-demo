@@ -1,0 +1,24 @@
+{
+  "name": "Macaron Gift Box",
+  "category": "Brownies and cookies",
+  "inStock": false,
+  "photos": [
+    "/uploads/macaron-box.jpg"
+  ],
+  "description": "A mixed box of almond macarons. Contains nuts and egg.",
+  "options": [
+    {
+      "label": "Box of 6",
+      "price": 420
+    },
+    {
+      "label": "Box of 12",
+      "price": 800
+    }
+  ],
+  "flavours": [],
+  "egglessAvailable": false,
+  "cakeMessage": false,
+  "noticeDays": 2,
+  "order": 12
+}

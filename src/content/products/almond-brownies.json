@@ -1,0 +1,24 @@
+{
+  "name": "Almond Brownies",
+  "category": "Brownies and cookies",
+  "inStock": true,
+  "photos": [
+    "/uploads/almond-brownies.jpg"
+  ],
+  "description": "Dark brownies topped with sliced almonds. Contains nuts.",
+  "options": [
+    {
+      "label": "Box of 4",
+      "price": 320
+    },
+    {
+      "label": "Box of 9",
+      "price": 660
+    }
+  ],
+  "flavours": [],
+  "egglessAvailable": true,
+  "cakeMessage": false,
+  "noticeDays": 1,
+  "order": 10
+}

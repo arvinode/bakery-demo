@@ -1,0 +1,24 @@
+{
+  "name": "Choco Chunk Cookies",
+  "category": "Brownies and cookies",
+  "inStock": true,
+  "photos": [
+    "/uploads/choco-chunk-cookies.jpg"
+  ],
+  "description": "Big cookies with chunks of dark chocolate.",
+  "options": [
+    {
+      "label": "250 g",
+      "price": 240
+    },
+    {
+      "label": "500 g",
+      "price": 450
+    }
+  ],
+  "flavours": [],
+  "egglessAvailable": false,
+  "cakeMessage": false,
+  "noticeDays": 1,
+  "order": 11
+}

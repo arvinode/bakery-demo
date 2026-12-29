@@ -1,0 +1,28 @@
+{
+  "name": "Vanilla Sprinkle Cupcakes",
+  "category": "Cupcakes",
+  "inStock": true,
+  "photos": [
+    "/uploads/vanilla-sprinkle-cupcakes.jpg"
+  ],
+  "description": "Vanilla cupcakes with whipped cream and sprinkles.",
+  "options": [
+    {
+      "label": "Box of 4",
+      "price": 260
+    },
+    {
+      "label": "Box of 6",
+      "price": 380
+    },
+    {
+      "label": "Box of 12",
+      "price": 720
+    }
+  ],
+  "flavours": [],
+  "egglessAvailable": true,
+  "cakeMessage": false,
+  "noticeDays": 1,
+  "order": 8
+}

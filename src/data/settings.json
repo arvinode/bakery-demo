@@ -1,0 +1,19 @@
+{
+  "name": "Kutty Oven",
+  "demo": true,
+  "headline": "Tell us the day. We’ll bake the cake.",
+  "intro": "Birthday cakes, brownies and cookies, baked fresh at home in Nagercoil. Choose here and send your order on WhatsApp.",
+  "heroPhoto": "/uploads/macaron-birthday-cake.jpg",
+  "whatsapp": "919150755804",
+  "acceptingOrders": true,
+  "closedNotice": "We are not taking new orders this week. Please check back soon.",
+  "area": "Nagercoil, Kanyakumari district",
+  "pickup": "Pickup from our home kitchen. We share the location on WhatsApp.",
+  "delivery": "Home delivery inside Nagercoil. We confirm the delivery charge on WhatsApp.",
+  "hours": "Orders answered 9 am to 8 pm, closed on Sundays",
+  "payment": "Pay by UPI after we confirm your order.",
+  "fssai": "",
+  "instagram": "",
+  "customHeading": "Have a cake photo in mind?",
+  "customText": "Send us the picture, the weight and the date. We’ll tell you if we can make it, and the price."
+}

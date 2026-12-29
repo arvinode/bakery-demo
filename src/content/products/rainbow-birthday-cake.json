@@ -1,0 +1,24 @@
+{
+  "name": "Rainbow Birthday Cake",
+  "category": "Cakes",
+  "inStock": true,
+  "photos": [
+    "/uploads/rainbow-birthday-cake.jpg"
+  ],
+  "description": "Three bright layers inside, colourful sprinkles outside. Made for kids' birthdays.",
+  "options": [
+    {
+      "label": "1 kg",
+      "price": 1250
+    },
+    {
+      "label": "2 kg",
+      "price": 2400
+    }
+  ],
+  "flavours": [],
+  "egglessAvailable": true,
+  "cakeMessage": true,
+  "noticeDays": 2,
+  "order": 4
+}

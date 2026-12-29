@@ -1,0 +1,32 @@
+{
+  "name": "Vanilla Choco Drip Cake",
+  "category": "Cakes",
+  "inStock": true,
+  "photos": [
+    "/uploads/vanilla-choco-drip-cake.jpg"
+  ],
+  "description": "Vanilla sponge, fresh cream and a glossy chocolate drip.",
+  "options": [
+    {
+      "label": "Half kg",
+      "price": 480
+    },
+    {
+      "label": "1 kg",
+      "price": 880
+    },
+    {
+      "label": "2 kg",
+      "price": 1700
+    }
+  ],
+  "flavours": [
+    "Vanilla",
+    "Butterscotch",
+    "Pineapple"
+  ],
+  "egglessAvailable": true,
+  "cakeMessage": true,
+  "noticeDays": 1,
+  "order": 3
+}

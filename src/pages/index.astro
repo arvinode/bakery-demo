@@ -1,0 +1,202 @@
+---
+import '@fontsource-variable/anek-tamil/wdth.css';
+import '../styles/store.css';
+import settings from '../data/settings.json';
+import savedReviews from '../data/reviews.json';
+import gallery from '../data/gallery.json';
+import { photo } from '../lib/photos.js';
+
+const s = settings;
+const reviews = (savedReviews ?? []).filter((r) => r?.text);
+const rupees = (n) => '₹' + Number(n).toLocaleString('en-IN');
+const found = import.meta.glob('../content/products/*.json', { eager: true, import: 'default' });
+
+const products = (await Promise.all(
+  Object.entries(found).map(async ([file, p]) => {
+    const options = (p.options ?? []).filter((o) => o?.label && Number(o.price) > 0).map((o) => ({ label: o.label, price: Number(o.price) }));
+    const photos = (await Promise.all([p.photos ?? []].flat().map((x) => photo(x, [360, 720, 1100])))).filter(Boolean);
+    return {
+      id: file.split('/').pop().replace('.json', ''),
+      name: p.name, category: p.category, description: p.description ?? '',
+      inStock: p.inStock !== false, options, photos,
+      flavours: (p.flavours ?? []).filter(Boolean),
+      eggless: !!p.egglessAvailable, message: !!p.cakeMessage,
+      notice: Math.max(0, Number(p.noticeDays ?? 1)), order: Number(p.order ?? 50),
+    };
+  })
+)).filter((p) => p.name && p.options.length).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+
+const categories = [...new Set(products.map((p) => p.category).filter(Boolean))];
+const hero = await photo(s.heroPhoto, [480, 800, 1067]);
+const shots = (await Promise.all((gallery ?? []).map(async (g) => ({ ...g, img: await photo(g.photo, [400, 800]) })))).filter((g) => g.img);
+const link = (u) => (/^https:\/\//.test(u ?? '') ? u : null);
+const wa = `https://wa.me/${s.whatsapp}`;
+const open = s.acceptingOrders !== false;
+const data = JSON.stringify({
+  shop: s.name, whatsapp: s.whatsapp, open, demo: !!s.demo,
+  products: products.map(({ order, ...p }) => p),
+}).replace(/</g, '\\u003c');
+const description = s.intro;
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{s.name}{s.area ? `, ${s.area.split(',')[0]}` : ''}</title>
+  <meta name="description" content={description}>
+  {s.demo && <meta name="robots" content="noindex">}
+  <meta property="og:title" content={s.name}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F7BFD0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><clipPath id="doily" clipPathUnits="objectBoundingBox"><path d="M0.5000 0.0700A0.0686 0.0686 0 0 1 0.6329 0.0910A0.0686 0.0686 0 0 1 0.7527 0.1521A0.0686 0.0686 0 0 1 0.8479 0.2473A0.0686 0.0686 0 0 1 0.9090 0.3671A0.0686 0.0686 0 0 1 0.9300 0.5000A0.0686 0.0686 0 0 1 0.9090 0.6329A0.0686 0.0686 0 0 1 0.8479 0.7527A0.0686 0.0686 0 0 1 0.7527 0.8479A0.0686 0.0686 0 0 1 0.6329 0.9090A0.0686 0.0686 0 0 1 0.5000 0.9300A0.0686 0.0686 0 0 1 0.3671 0.9090A0.0686 0.0686 0 0 1 0.2473 0.8479A0.0686 0.0686 0 0 1 0.1521 0.7527A0.0686 0.0686 0 0 1 0.0910 0.6329A0.0686 0.0686 0 0 1 0.0700 0.5000A0.0686 0.0686 0 0 1 0.0910 0.3671A0.0686 0.0686 0 0 1 0.1521 0.2473A0.0686 0.0686 0 0 1 0.2473 0.1521A0.0686 0.0686 0 0 1 0.3671 0.0910A0.0686 0.0686 0 0 1 0.5000 0.0700Z"/></clipPath></svg>
+  <a class="skip" href="#cakes">Skip to products</a>
+  {s.demo && <p class="demo">Demo store. The shop, prices and reviews are samples.</p>}
+  <header class="top">
+    <a class="logo" href="#top">{s.name}</a>
+    <nav aria-label="Main">
+      <a href="#cakes">Products</a><a href="#gallery">Gallery</a><a href="#order">How to order</a>
+    </nav>
+    <button class="boxbtn" type="button" data-open-box>Your box <span data-count>0</span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-in">
+        <div>
+          <h1>{s.headline}</h1>
+          <p>{s.intro}</p>
+          {open ? <a class="btn" href="#cakes">Choose a cake</a> : <p class="closed">{s.closedNotice}</p>}
+        </div>
+        {hero && <div class="doily"><img src={hero.src} srcset={hero.srcset} sizes="(max-width: 800px) 86vw, 520px" width={hero.width} height={hero.height} alt={`A cake by ${s.name}`} fetchpriority="high"></div>}
+      </div>
+    </section>
+
+    <section class="wrap" id="cakes">
+      <h2>What we bake</h2>
+      {categories.length > 1 && (
+        <div class="filters" role="group" aria-label="Filter products">
+          <button type="button" aria-pressed="true" data-filter="">Everything</button>
+          {categories.map((c) => <button type="button" aria-pressed="false" data-filter={c}>{c}</button>)}
+        </div>
+      )}
+      <ul class="grid">
+        {products.map((p, i) => (
+          <li data-category={p.category} class:list={{ out: !p.inStock }}>
+            <button type="button" data-product={p.id} aria-label={`${p.name}, from ${rupees(Math.min(...p.options.map((o) => o.price)))}${p.inStock ? '' : ', sold out'}`}>
+              <span class="pic">
+                {p.photos[0] && <img src={p.photos[0].src} srcset={p.photos[0].srcset} sizes="(max-width: 700px) 46vw, 290px" width={p.photos[0].width} height={p.photos[0].height} alt="" loading={i < 4 ? 'eager' : 'lazy'}>}
+                {!p.inStock && <em>Sold out</em>}
+              </span>
+              <strong>{p.name}</strong>
+              <span class="price">{p.options.length > 1 ? 'From ' : ''}{rupees(Math.min(...p.options.map((o) => o.price)))}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {s.customHeading && (
+      <section class="custom">
+        <div class="wrap">
+          <div><h2>{s.customHeading}</h2><p>{s.customText}</p></div>
+          <a class="btn light" target="_blank" rel="noopener" href={`${wa}?text=${encodeURIComponent(`Hello ${s.name}, I have a cake photo in mind. Can you make it?`)}`}>Ask on WhatsApp</a>
+        </div>
+      </section>
+    )}
+
+    {shots.length > 0 && (
+      <section class="wrap" id="gallery">
+        <h2>From our kitchen</h2>
+        <div class="shots" tabindex="0" role="region" aria-label="Photo gallery, scroll sideways">
+          {shots.map((g) => (
+            <figure>
+              <img src={g.img.src} srcset={g.img.srcset} sizes="(max-width: 700px) 70vw, 340px" width={g.img.width} height={g.img.height} alt={g.caption ?? ''} loading="lazy">
+              <figcaption>{g.caption}{link(g.video) && <a href={link(g.video)} target="_blank" rel="noopener">Watch video</a>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="how" id="order">
+      <div class="wrap">
+        <h2>How to order</h2>
+        <ol>
+          <li><strong>Fill your box</strong>Pick the size and flavour, and add a message for the cake.</li>
+          <li><strong>Choose the day</strong>Tell us when you need it, and if you want pickup or delivery.</li>
+          <li><strong>Send it on WhatsApp</strong>Your order is typed for you. Tap send, and we reply to confirm.</li>
+        </ol>
+        <dl>
+          {[['Pickup', s.pickup], ['Delivery', s.delivery], ['Payment', s.payment], ['Hours', s.hours]].filter(([, v]) => v).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    {reviews.length > 0 && (
+      <section class="wrap" id="reviews">
+        <h2>What customers say</h2>
+        <ul class="reviews">
+          {reviews.map((r) => (
+            <li>
+              <span class="stars" role="img" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(Number(r.rating) || 0)}<i>{'★'.repeat(5 - (Number(r.rating) || 0))}</i></span>
+              <blockquote>{r.text}</blockquote>
+              <p>{r.name}{r.product && <span>{r.product}</span>}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="logo">{s.name}</p>
+      <p>{s.area}<br>{s.hours}</p>
+      <p>
+        <a href={wa} target="_blank" rel="noopener">WhatsApp +{s.whatsapp}</a><br>
+        {link(s.instagram) && <a href={link(s.instagram)} target="_blank" rel="noopener">Instagram</a>}
+        {s.fssai ? <span>FSSAI {s.fssai}</span> : s.demo && <span>FSSAI number shows here</span>}
+      </p>
+    </div>
+  </footer>
+
+  <button class="bar" type="button" data-open-box hidden><span data-bar></span><b>View your box</b></button>
+
+  <dialog id="product" aria-labelledby="p-name"><button class="x" type="button" data-close aria-label="Close">×</button><div id="p-body"></div></dialog>
+
+  <dialog id="box" aria-labelledby="b-name">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <h2 id="b-name">Your box</h2>
+    <div id="b-empty"><p>Your box is empty. Add a cake or some brownies to start.</p><button class="btn" type="button" data-close>See what we bake</button></div>
+    <form id="b-form" novalidate>
+      <ul id="b-items"></ul>
+      <p class="total"><span>Total</span><b id="b-total"></b></p>
+      <fieldset class="ways"><legend>How will you get it?</legend>
+        <label><input type="radio" name="way" value="Pickup" checked> Pickup</label>
+        <label><input type="radio" name="way" value="Home delivery"> Home delivery</label>
+      </fieldset>
+      <label>Your name<input id="f-name" name="name" autocomplete="name"></label>
+      <p class="err" id="e-name" hidden>Enter your name.</p>
+      <div id="f-where" hidden>
+        <label>Delivery address<textarea id="f-address" name="address" rows="2" autocomplete="street-address"></textarea></label>
+        <p class="err" id="e-address" hidden>Enter the delivery address.</p>
+      </div>
+      <label>Date you need it<input id="f-date" name="date" type="date"></label>
+      <p class="hint" id="f-notice"></p>
+      <p class="err" id="e-date" hidden></p>
+      <label>Anything else? (optional)<textarea id="f-note" name="note" rows="2"></textarea></label>
+      <a class="btn wide" id="b-send" target="_blank" rel="noopener" href={wa}>Send order on WhatsApp</a>
+      <p class="hint">WhatsApp opens with your order typed in. Tap send there to place it.{s.payment ? ' ' + s.payment : ''}</p>
+      <div id="b-sent" role="status" hidden><p><strong>Did you tap send in WhatsApp?</strong> We get your order only after that.</p><button type="button" class="plain" id="b-clear">Yes, empty my box</button></div>
+    </form>
+  </dialog>
+
+  <script type="application/json" id="store" set:html={data}></script>
+  <script src="../scripts/store.js"></script>
+</body>
+</html>

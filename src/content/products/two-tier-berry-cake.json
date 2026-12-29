@@ -1,0 +1,28 @@
+{
+  "name": "Two Tier Berry Cake",
+  "category": "Cakes",
+  "inStock": true,
+  "photos": [
+    "/uploads/berry-tier-cake.jpg"
+  ],
+  "description": "White cream cake with fresh berries, for engagements and anniversaries.",
+  "options": [
+    {
+      "label": "2 kg",
+      "price": 3200
+    },
+    {
+      "label": "3 kg",
+      "price": 4600
+    }
+  ],
+  "flavours": [
+    "Vanilla",
+    "Red velvet",
+    "Chocolate"
+  ],
+  "egglessAvailable": true,
+  "cakeMessage": true,
+  "noticeDays": 4,
+  "order": 5
+}

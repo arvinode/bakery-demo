@@ -1,0 +1,28 @@
+{
+  "name": "Chocolate Truffle Cake",
+  "category": "Cakes",
+  "inStock": true,
+  "photos": [
+    "/uploads/chocolate-truffle-cake.jpg"
+  ],
+  "description": "Dark chocolate sponge layered and covered with truffle cream.",
+  "options": [
+    {
+      "label": "Half kg",
+      "price": 550
+    },
+    {
+      "label": "1 kg",
+      "price": 1000
+    },
+    {
+      "label": "2 kg",
+      "price": 1900
+    }
+  ],
+  "flavours": [],
+  "egglessAvailable": true,
+  "cakeMessage": true,
+  "noticeDays": 1,
+  "order": 2
+}
