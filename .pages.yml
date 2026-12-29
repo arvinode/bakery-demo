@@ -1,0 +1,166 @@
+# Dashboard for the store owner. Docs: https://pagescms.org/docs/configuration/
+media:
+  input: src/uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+  maxsize: 5MB
+
+content:
+  - name: products
+    label: Products
+    type: collection
+    path: src/content/products
+    format: json
+    filename: '{primary}.json'
+    view:
+      primary: name
+      fields: [name, category, inStock]
+      sort: [order, name]
+      search: [name, category]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Product name
+        type: string
+        required: true
+      - name: inStock
+        label: Available to order
+        description: Turn off to show "Sold out".
+        type: boolean
+        default: true
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values: [Cakes, Cupcakes, Brownies and cookies]
+      - name: photos
+        label: Photos
+        description: The first photo shows in the list. Square or tall photos look best.
+        type: image
+        options:
+          multiple: { max: 5 }
+      - name: description
+        label: Short description
+        description: Mention nuts, egg or other allergens here.
+        type: text
+      - name: options
+        label: Sizes and prices
+        type: object
+        list:
+          min: 1
+          max: 8
+          collapsible:
+            summary: '{label} - Rs {price}'
+        fields:
+          - name: label
+            label: Size
+            description: For example 1 kg, or Box of 6
+            type: string
+            required: true
+          - name: price
+            label: Price in rupees
+            type: number
+            required: true
+      - name: flavours
+        label: Flavours
+        description: Leave empty if there is only one.
+        type: string
+        list: true
+      - name: egglessAvailable
+        label: Eggless option available
+        type: boolean
+        default: true
+      - name: cakeMessage
+        label: Allow a message on the cake
+        type: boolean
+        default: false
+      - name: noticeDays
+        label: Days needed to make it
+        type: number
+        default: 1
+      - name: order
+        label: Position in the list
+        description: 1 shows first.
+        type: number
+        default: 50
+
+  - name: reviews
+    label: Reviews
+    type: file
+    path: src/data/reviews.json
+    format: json
+    list: true
+    fields:
+      - name: name
+        label: Customer name
+        type: string
+        required: true
+      - name: rating
+        label: Stars
+        type: select
+        required: true
+        options:
+          values: ['5', '4', '3', '2', '1']
+      - name: text
+        label: What they said
+        description: Add only real reviews, with the customer's permission.
+        type: text
+        required: true
+      - name: product
+        label: What they ordered
+        type: string
+
+  - name: gallery
+    label: Gallery
+    type: file
+    path: src/data/gallery.json
+    format: json
+    list: true
+    fields:
+      - name: photo
+        label: Photo
+        type: image
+        required: true
+      - name: caption
+        label: Caption
+        type: string
+        required: true
+      - name: video
+        label: Video link (optional)
+        description: Paste an Instagram or YouTube link. The photo above becomes its cover.
+        type: string
+
+  - name: settings
+    label: Shop details
+    type: file
+    path: src/data/settings.json
+    format: json
+    fields:
+      - { name: name, label: Shop name, type: string, required: true }
+      - { name: demo, label: Demo store, type: boolean, hidden: true }
+      - { name: acceptingOrders, label: Taking orders now, type: boolean, default: true }
+      - { name: closedNotice, label: Message when not taking orders, type: string }
+      - name: whatsapp
+        label: WhatsApp number
+        description: Country code first, numbers only. For example 919876543210
+        type: string
+        required: true
+        pattern:
+          regex: '^[0-9]{11,15}$'
+          message: Use numbers only, starting with the country code.
+      - { name: headline, label: Main heading, type: string, required: true }
+      - { name: intro, label: Text under the heading, type: text }
+      - { name: heroPhoto, label: Main photo, type: image, required: true }
+      - { name: area, label: Town and district, type: string }
+      - { name: pickup, label: Pickup details, type: text }
+      - { name: delivery, label: Delivery details, type: text }
+      - { name: payment, label: Payment details, type: text }
+      - { name: hours, label: Working hours, type: string }
+      - { name: fssai, label: FSSAI number, type: string }
+      - { name: instagram, label: Instagram page link, type: string }
+      - { name: customHeading, label: Custom cake heading, type: string }
+      - { name: customText, label: Custom cake text, type: text }
