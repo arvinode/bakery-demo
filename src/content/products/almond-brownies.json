@@ -1,7 +1,7 @@
 {
   "name": "Almond Brownies",
-  "category": "Brownies and cookies",
   "inStock": true,
+  "category": "Brownies and cookies",
   "photos": [
     "/uploads/almond-brownies.jpg"
   ],
@@ -9,14 +9,13 @@
   "options": [
     {
       "label": "Box of 4",
-      "price": 320
+      "price": 330
     },
     {
       "label": "Box of 9",
       "price": 660
     }
   ],
-  "flavours": [],
   "egglessAvailable": true,
   "cakeMessage": false,
   "noticeDays": 1,
